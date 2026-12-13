@@ -1,0 +1,30 @@
+/* map.css: the map page. Link your own style.css as well, before this
+   file, so the page keeps your fonts and palette. */
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+}
+
+header,
+main,
+footer {
+    padding: 0 1rem;
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip:focus {
+    position: static;
+}
+
+/* MapLibre fills whatever box it is given, so the box needs a height.
+   Three.js draws inside the map's own canvas: there is no second canvas
+   to place. */
+#map {
+    height: 70vh;
+    min-height: 320px;
+}

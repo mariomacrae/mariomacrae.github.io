@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The perfect swimming spot in Courtenay- in 3D</title>
+    <meta name="description" content="Mount Washington on Vancouver Island in 3D: an OpenStreetMap map laid over real terrain with MapLibre, and a Three.js marker on the summit.">
+    <!-- Example B for Assignment 2: a MapLibre map on 3D terrain, with
+         Three.js drawing inside the map as one of its layers. Copy
+         map.html, map.css and map.js into your portfolio folder, beside
+         index.html. -->
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.17.0/dist/maplibre-gl.css">
+    <link rel="stylesheet" href="map.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "maplibre-gl": "https://cdn.jsdelivr.net/npm/maplibre-gl@6.17.0/dist/maplibre-gl.mjs"
+        }
+    }
+    </script>
+        <script type="module" src="map.js"></script>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to the map</a>
+    <header>
+        <h1>Mount Washington</h1>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <form id="controls">
+    <fieldset>
+        <legend>The map</legend>
+
+        <label for="place">Go to</label>
+        <select id="place" name="place">
+            <option value="-125.0805,49.6700">Nymph Falls</option>
+            <option value="-125.0543,49.6818">Stotan Falls</option>
+            <option value="-124.9958,49.6894">Downtown Courtenay</option>
+        </select>
+
+        <label for="zoom">Zoom (10 to 18)</label>
+        <input type="number" id="zoom" name="zoom" value="15"
+               min="10" max="18" step="0.5" required>
+
+        <label for="tilt">Tilt in degrees (0 to 80)</label>
+        <input type="number" id="tilt" name="tilt" value="65"
+               min="0" max="80" step="5" required>
+
+        <label for="turn">Turn in degrees (-180 to 180)</label>
+        <input type="number" id="turn" name="turn" value="-20"
+               min="-180" max="180" step="10" required>
+
+        <label for="lift">Terrain height (0.5 to 3)</label>
+        <input type="number" id="lift" name="lift" value="1.5"
+               min="0.5" max="3" step="0.5" required>
+    </fieldset>
+
+    <fieldset>
+        <legend>The tack</legend>
+
+        <label for="colour">Tack colour</label>
+        <input type="color" id="colour" name="colour" value="#009e15">
+
+        <label for="size">Tack size (0.5 to 3)</label>
+        <input type="number" id="size" name="size" value="1"
+               min="0.5" max="3" step="0.5" required>
+    </fieldset>
+
+    <button type="submit">Apply</button>
+</form>
+
+        <div id="map" aria-describedby="map-description"></div>
+        <p id="map-description">A 3D view of Mount Washington, near
+            Courtenay on Vancouver Island, seen from the south at an angle.
+            The street map is laid over the shape of the mountain, and a red
+            marker turns slowly on the summit, at 1,590 metres. Drag to move
+            the map, hold Ctrl and drag to tilt and turn it, or use the
+            arrow keys and the + and - keys.</p>
+    </main>
+
+    <footer>
+        <p>The map tiles come from OpenStreetMap's servers and the terrain
+            from Mapterhorn's, so both receive the address of each visitor's
+            computer, as any website does. Map data &copy;
+            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap
+            contributors</a>; terrain &copy;
+            <a href="https://mapterhorn.com/attribution">Mapterhorn</a>.</p>
+    </footer>
+</body>
+</html>
