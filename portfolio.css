@@ -1,9 +1,9 @@
 /* Palette contrast on paper
-paper ##4600D9 background
-ink ##CBFF00 body text 7.88:1
-accent ##FFE261 links, buttons 7.2:1
-muted ##E5E0F0 captions, borders 7.18:1
-surface ##0052B8 section backgrounds
+paper #4600D9 background
+ink ##BFF00 body text 7.88:1
+accent #FFE261 links, buttons 7.2:1
+muted #E5E0F0 captions, borders 7.18:1
+surface #0052B8 section backgrounds
 */
 header {
       background-color: #222;  /* the dark bar */
