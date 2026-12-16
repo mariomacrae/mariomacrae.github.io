@@ -9,7 +9,7 @@ const SUMMIT = [-125.0805, 49.6700];   // Nymph Falls, on the Puntledge River
 const START_ZOOM = 15;
 const TILT = 65;          // degrees from looking straight down
 const TURN = -20;         // degrees from north
-const LIFT = 1.5;         // terrain height x 1.5, so the mountain reads
+const LIFT = 1.5;         // terrain height x 1.5, for a better view
 const TERRAIN_DETAIL = 11;
 const TERRAIN_CREDIT = "&copy; <a href=\"https://mapterhorn.com/" +
     "attribution\">Mapterhorn</a>";
@@ -70,9 +70,9 @@ const map = new maplibregl.Map({
 
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }));
 
-// The marker, built in metres: a cone pointing down with a ball on top,
-// 300 m tall in all. Both share one material, so one colour change
-// recolours both.
+// The marker, built in metres: a 3D thumbtack made of cylinders,
+// 300 m tall in all. One colour change recolours the plastic part of the tack.
+
 const MARKER_COLOUR = "#7a7a7a";
 const material = new THREE.MeshStandardMaterial({
     color: MARKER_COLOUR,
@@ -152,7 +152,7 @@ const markerLayer = {
         this.renderer.render(this.scene, this.camera);
 
         // MapLibre draws only when something changes. Asking for the next
-        // frame keeps the marker turning; a still marker does not ask.
+        // frame keeps the marker bobbing; a still marker does not ask.
         if (!still) {
             map.triggerRepaint();
         }
