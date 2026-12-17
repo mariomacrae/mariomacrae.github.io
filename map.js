@@ -187,4 +187,4 @@ form.addEventListener("submit", (event) => {
     marker.scale.setScalar(size);
     map.triggerRepaint();
 });
-// Thumbtack created by hand, bobbing animation set by Claude. Claude also corrected various parts of this stylesheet.
+// Thumbtack created by hand, bobbing animation set by Claude. Claude also corrected various parts of this file.
