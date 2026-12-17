@@ -1,12 +1,8 @@
-/* map.css: the map page. Link your own style.css as well, before this
-   file, so the page keeps your fonts and palette. */
-header h1 {
-    font-family: 'Limelight', serif;
+
 body {
     margin: 0;
     font-family: system-ui, sans-serif;
 }
-
 header,
 main,
 footer {
